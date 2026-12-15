@@ -6,6 +6,13 @@
 
 [English](#english) ・ [日本語](#日本語) ・ [繁體中文](#繁體中文)
 
+![Thunderstorm: rain, wet road and headlights on a misty mountain road](images/thunderstorm.jpg)
+
+| | |
+|---|---|
+| ![Challenge Setup with the Weather row set to Night](images/challenge-setup.png)<br>Challenge Setup: the new Weather row | ![Night: headlights of six cars light up a dark road](images/night.jpg)<br>Night |
+| ![Blizzard: snow-covered road and falling snow at a bridge](images/blizzard.jpg)<br>Blizzard | ![Sandstorm: cars driving into tan dust](images/sandstorm.jpg)<br>Sandstorm |
+
 ## ⬇️ [Download the latest release](https://github.com/m002017jp/NFSHP2-Weather-Mod/releases/latest)
 
 Pick **ONE** of three packages. They contain the same `weather.dll`; only the mod host differs. Do not mix their files.
