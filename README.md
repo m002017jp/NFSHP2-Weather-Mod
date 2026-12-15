@@ -2,7 +2,7 @@
 
 **Night, thunderstorms, blizzards, sandstorms and fog** in *Need for Speed: Hot Pursuit 2* (PC). Pick the weather before every Quick Race.
 
-> **Early access (v0.9.2.0):** not bug free — feedback and bug reports are welcome.
+> **Early access (v0.9.2.1):** not bug free — feedback and bug reports are welcome.
 
 [English](#english) ・ [日本語](#日本語) ・ [繁體中文](#繁體中文)
 
@@ -50,9 +50,10 @@ Adds a **Weather** row to **Quick Race → Challenge Setup** (Single Race, Lap K
 2. **Standard / DXVK:** rename another wrapper's `d3d8.dll` (dgVoodoo, DXVK…) to `d3d8.dll.bak` — the Car Slots, Kintoun or Weather 0.9.0.0 `d3d8.dll` can simply be replaced. Copy `d3d8.dll` and the `Mod` folder from the zip.
    **ASI:** delete a `d3d8.dll` that is a mod host (Weather / Car Slots Standard or DXVK, Weather v0.9.0.0, Kintoun); keep one from hp2wsfix, DXVK or dgVoodoo. Copy `scripts` and `Mod`. No ASI loader yet? Also copy `ASI Loader\dinput.dll` next to `nfshp2.exe`.
 3. Start the game: Quick Race → pick a weather in the Weather row of Challenge Setup → start the race.
-4. Check: `Mod\NFSHP2-mods.log` (ASI: `scripts\NFSHP2-mods.log`) contains `weather 0.9.2.0 on:`.
+4. Check: `Mod\NFSHP2-mods.log` (ASI: `scripts\NFSHP2-mods.log`) contains `weather 0.9.2.1 on:`.
 
-**Updating from 0.9.1.0 / 0.9.1.1:** replace the mod host (`d3d8.dll` or `scripts\NFSHP2-host.asi`) and `Mod\weather\weather.dll`. Your `NFSHP2-weather.ini` can stay (the new settings use their defaults). From 0.9.0.0 also replace `Mod\NFSHP2-host.ini`.
+**Updating from 0.9.2.0:** replace only `Mod\weather\weather.dll`; the mod host has not changed (it still says 0.9.2.0).
+**From 0.9.1.0 / 0.9.1.1:** replace the mod host (`d3d8.dll` or `scripts\NFSHP2-host.asi`) and `Mod\weather\weather.dll`. Your `NFSHP2-weather.ini` can stay (the new settings use their defaults). From 0.9.0.0 also replace `Mod\NFSHP2-host.ini`.
 
 The full guide (uninstalling, the ChainD3D8 setting for other wrappers, every file in the zip) is `readme.txt` in each zip.
 
@@ -97,7 +98,7 @@ Open an [Issue](https://github.com/m002017jp/NFSHP2-Weather-Mod/issues): say whi
 
 **パッケージ：** 標準版（Windows の Direct3D 8）、DXVK 版（DXVK 3.1.1 同梱、Vulkan 1.3 が必要）、ASI 版（Ultimate ASI Loader 用。hp2wsfix・HD Reflections・d3d8to9 対応）。**1 つだけ**選び、混ぜないでください。Car Slots MOD 0.9.9.9 を使っている場合は同じ名前のパッケージを（MOD ホストが同一なので併用できます）。
 
-**インストール：** ゲームを閉じ、標準版・DXVK 版は `d3d8.dll` と `Mod`、ASI 版は `scripts` と `Mod` を `nfshp2.exe` のフォルダーにコピー。0.9.1.0 からの更新は MOD ホストと `Mod\weather\weather.dll` を置き換えるだけです。詳細は zip 内の `readme.txt` に。
+**インストール：** ゲームを閉じ、標準版・DXVK 版は `d3d8.dll` と `Mod`、ASI 版は `scripts` と `Mod` を `nfshp2.exe` のフォルダーにコピー。0.9.2.0 からの更新は `Mod\weather\weather.dll` を、0.9.1.0 からは MOD ホストも一緒に置き換えるだけです。詳細は zip 内の `readme.txt` に。
 
 **設定：** `Mod\weather\NFSHP2-weather.ini`（英・日・中の説明付き、ゲーム中に編集すると約 2 秒で反映）。
 
@@ -120,7 +121,7 @@ Open an [Issue](https://github.com/m002017jp/NFSHP2-Weather-Mod/issues): say whi
 
 **套件：** 標準版（Windows 內建 Direct3D 8）、DXVK 版（附 DXVK 3.1.1，需要 Vulkan 1.3）、ASI 版（給 Ultimate ASI Loader，支援 hp2wsfix、HD Reflections 與 d3d8to9）。**只選一種**，不要混用。已經在用 Car Slots mod 0.9.9.9 的話請選同名套件（mod host 相同，可以一起用）。
 
-**安裝：** 關閉遊戲，標準版／DXVK 版把 `d3d8.dll` 與 `Mod`、ASI 版把 `scripts` 與 `Mod` 複製到 `nfshp2.exe` 所在的資料夾。從 0.9.1.0 更新只要換掉 mod host 與 `Mod\weather\weather.dll`。詳細說明見 zip 內的 `readme.txt`。
+**安裝：** 關閉遊戲，標準版／DXVK 版把 `d3d8.dll` 與 `Mod`、ASI 版把 `scripts` 與 `Mod` 複製到 `nfshp2.exe` 所在的資料夾。從 0.9.2.0 更新只要換掉 `Mod\weather\weather.dll`，從 0.9.1.0 更新要連 mod host 一起換。詳細說明見 zip 內的 `readme.txt`。
 
 **設定：** `Mod\weather\NFSHP2-weather.ini`（附英／日／中說明，遊戲執行中修改約 2 秒後生效）。
 
