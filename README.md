@@ -1,17 +1,22 @@
 # NFSHP2 Weather Mod
 
-**Night, thunderstorms, blizzards, sandstorms and fog** in *Need for Speed: Hot Pursuit 2* (PC). Pick the weather before every Quick Race.
+**Night, thunderstorms, blizzards, sandstorms and fog — by day or in the dark** in *Need for Speed: Hot Pursuit 2* (PC). Pick the weather before every Quick Race.
 
-> **Early access (v0.9.2.1):** not bug free — feedback and bug reports are welcome.
+> **Early access (v0.9.3.0):** not bug free — feedback and bug reports are welcome.
 
 [English](#english) ・ [日本語](#日本語) ・ [繁體中文](#繁體中文)
 
-![Thunderstorm: rain, wet road and headlights on a misty mountain road](images/thunderstorm.jpg)
+![Thunderstorm: falling rain, drops on the screen and a wet road that mirrors the tail lights](images/thunderstorm.jpg)
 
 | | |
 |---|---|
-| ![Challenge Setup with the Weather row set to Night](images/challenge-setup.png)<br>Challenge Setup: the new Weather row | ![Night: headlights of six cars light up a dark road](images/night.jpg)<br>Night |
-| ![Blizzard: snow-covered road and falling snow at a bridge](images/blizzard.jpg)<br>Blizzard | ![Sandstorm: cars driving into tan dust](images/sandstorm.jpg)<br>Sandstorm |
+| <img src="images/night-thunderstorm.jpg" alt="Night Thunderstorm: the headlights light the falling rain on a dark coast road" width="420"><br>Night Thunderstorm | <img src="images/night-blizzard.jpg" alt="Night Blizzard: snow flakes shine in the headlights beside a snowy rock face" width="420"><br>Night Blizzard |
+| <img src="images/night-fog.jpg" alt="Night Fog: the headlights glow in thick fog on a city road" width="420"><br>Night Fog | <img src="images/night-sandstorm.jpg" alt="Night Sandstorm: tan dust and flying sand in the headlights" width="420"><br>Night Sandstorm |
+| <img src="images/night.jpg" alt="Night: headlights of six cars light up a dark road" width="420"><br>Night | <img src="images/blizzard.jpg" alt="Blizzard: snow-covered road and falling snow at a bridge" width="420"><br>Blizzard |
+| <img src="images/sandstorm.jpg" alt="Sandstorm: cars driving into tan dust" width="420"><br>Sandstorm | <img src="images/fog.jpg" alt="Fog: cars and headlights fade into thick gray fog" width="420"><br>Fog |
+
+![Track Select screen with the Weather row below Laps](images/track-select.png)<br>
+*The Weather row in Track Select, below Laps*
 
 ## ⬇️ [Download the latest release](https://github.com/m002017jp/NFSHP2-Weather-Mod/releases/latest)
 
@@ -23,7 +28,7 @@ Pick **ONE** of three packages. They contain the same `weather.dll`; only the mo
 | **DXVK** | `d3d8.dll` + DXVK 3.1.1 (Vulkan, included) | PCs that need DXVK to run the game. Needs Vulkan 1.3. Does not work with an ASI loader installed as `dinput.dll` |
 | **ASI** | `scripts\NFSHP2-host.asi` for the Ultimate ASI Loader | players who use ASI mods (hp2wsfix, HD Reflections) or keep DXVK / d3d8to9 in the `d3d8.dll` slot |
 
-Also using the **[Car Slots mod](https://github.com/m002017jp/NFSHP2-CarSlots-Mod) 0.9.9.9**? Take the package with the same name: both carry the very same mod host, so both mods run together.
+Also using the **[Car Slots mod](https://github.com/m002017jp/NFSHP2-CarSlots-Mod)**? Take the package with the same name: either mod host runs both mods. Car Slots 1.0.0.0 has the very same mod host; with 0.9.9.9, copy the Weather package last, so that the newer one stays.
 Not sure which package a file is from? Right-click the mod host (`d3d8.dll` or `NFSHP2-host.asi`) → Properties → Details → Product version.
 
 ---
@@ -31,7 +36,7 @@ Not sure which package a file is from? Right-click the mod host (`d3d8.dll` or `
 ## English
 
 ### What it does
-Adds a **Weather** row to **Quick Race → Challenge Setup** (Single Race, Lap Knockout, Tournament, Be the Cop and Free Run) with six choices:
+Adds a **Weather** row to **Quick Race → Track Select**, below Laps (Single Race, Lap Knockout, Tournament, Be the Cop and Free Run), with ten choices. In Tournament every race of the series can have its own weather.
 
 | Weather | |
 |---|---|
@@ -41,7 +46,11 @@ Adds a **Weather** row to **Quick Race → Challenge Setup** (Single Race, Lap K
 | Blizzard | a whiteout: snow-covered track, falling snow and squalls, white fog, howling wind, snow spray, slippery roads |
 | Sandstorm | a dim tan day, gusting sand and dust clouds, sand blowing across the road, wind sound |
 | Fog | a still gray day with thick fog, drifting fog banks and light beams from every headlight, tail light and police light |
+| **Night Thunderstorm, Night Blizzard, Night Fog, Night Sandstorm** | the same weathers in the dark: the lamps of the cars light the rain, the snow, the fog and the sand |
 
+- **Reflective road studs** on the painted lane lines at night, amber on yellow lines and white on white ones. They have no light of their own: they shine only where your headlights hit them and send the light back to you. The mod finds the lines in the track files, so most converted tracks have them too.
+- **Road signs** reflect your headlights at night (on the original game's tracks).
+- Rain drops and snow flakes land on the screen; both can be switched off.
 - Under a roof (tunnels, bridges) no rain, snow or sand falls.
 - In the wet and snowy weathers every car, AI included, has less grip.
 - No game file is changed: everything happens in memory, at the Direct3D 8 layer, while the game runs.
@@ -56,11 +65,9 @@ Adds a **Weather** row to **Quick Race → Challenge Setup** (Single Race, Lap K
 1. Close the game and open the folder with `nfshp2.exe`.
 2. **Standard / DXVK:** rename another wrapper's `d3d8.dll` (dgVoodoo, DXVK…) to `d3d8.dll.bak` — the Car Slots, Kintoun or Weather 0.9.0.0 `d3d8.dll` can simply be replaced. Copy `d3d8.dll` and the `Mod` folder from the zip.
    **ASI:** delete a `d3d8.dll` that is a mod host (Weather / Car Slots Standard or DXVK, Weather v0.9.0.0, Kintoun); keep one from hp2wsfix, DXVK or dgVoodoo. Copy `scripts` and `Mod`. No ASI loader yet? Also copy `ASI Loader\dinput.dll` next to `nfshp2.exe`.
-3. Start the game: Quick Race → pick a weather in the Weather row of Challenge Setup → start the race.
-4. Check: `Mod\NFSHP2-mods.log` (ASI: `scripts\NFSHP2-mods.log`) contains `weather 0.9.2.1 on:`.
+3. Start the game: Quick Race → pick a weather in the Weather row of Track Select, below Laps → start the race. If there is no such row, the mod is not loaded.
 
-**Updating from 0.9.2.0:** replace only `Mod\weather\weather.dll`; the mod host has not changed (it still says 0.9.2.0).
-**From 0.9.1.0 / 0.9.1.1:** replace the mod host (`d3d8.dll` or `scripts\NFSHP2-host.asi`) and `Mod\weather\weather.dll`. Your `NFSHP2-weather.ini` can stay (the new settings use their defaults). From 0.9.0.0 also replace `Mod\NFSHP2-host.ini`.
+**Updating from any earlier version:** replace all files with the ones in the zip (from 0.9.0.0 to the ASI package, also delete the old `d3d8.dll`). You can keep your own `NFSHP2-weather.ini`: settings it does not have use their defaults.
 
 The full guide (uninstalling, the ChainD3D8 setting for other wrappers, every file in the zip) is `readme.txt` in each zip.
 
@@ -69,7 +76,12 @@ Every setting is explained in English, Japanese and Chinese. You can edit the fi
 
 | Setting | Default | |
 |---|---|---|
-| `Weather` | auto | auto = follow the menu; `night`, `storm`, `snow`, `sand` or `fog` forces that weather everywhere |
+| `Weather` | auto | auto = follow the menu; `night`, `storm`, `snow`, `sand`, `fog`, `nightstorm`, `nightsnow`, `nightfog` or `nightsand` forces that weather everywhere |
+| `LensDrops` / `LensSnow` | 1 / 1 | 0 = no rain drops / no snow flakes on the screen |
+| `RoadStuds` | 1.0 | brightness of the reflective road studs, 0 = none |
+| `RoadStudAngle` / `RoadStudSpacing` | 2.0 / 24 | a larger angle makes the studs easier to see; metres between two studs (from the next race) |
+| `SignReflect` | 1.5 | how strongly road signs shine at night, 0 = off |
+| `MaxCars` / `MaxLights` | 16 / 48 | how many cars near you light up the road; 24 / 64 suits the Car Slots mod and costs frame rate |
 | `HeadlightNear` | 1 | 0 = no near beam (long beam only) |
 | `ShadowDarkness` | 0.4 | how dark the shadows of the long beam and the other lights are |
 | `HeadlightNearShadowDarkness` | 0.4 | how dark the near beam's shadows are |
@@ -78,63 +90,70 @@ Every setting is explained in English, Japanese and Chinese. You can edit the fi
 
 ### Known issues
 - Early access: some objects may be lit or unlit when they should not be, some may flicker, and some effects may look odd on some tracks.
-- The Weather row is in Quick Race only. Championship and Hot Pursuit events keep the original weather. The same Weather choice shows in all five Challenge Setup screens: it is one setting.
+- The Weather row is in Quick Race only. Championship and Hot Pursuit events keep the original weather. Outside Tournament it is one setting for all kinds of Quick Race.
+- Road studs need painted lane lines: a road without them has none, and on a few converted tracks the mod does not find the lines. Now and then a kerb or a guard rail is taken for a line. Road signs shine only on the original game's tracks with the original textures.
+- With the game's anti-aliasing on, the rain drops on the screen are off.
 - Thunderstorm and Blizzard cost the most frame rate: lower `RainDrops` / `SnowGrains` / `SandGrains`.
 - In Fog the shadow under each car is not fogged.
-- Very large hp2wsfix `[MEMORY]` values leave too little memory for the mod; `memRender=512`, `memCars=128` (instead of 768 and 512) were reported to work. The log shows how much address space is left after each race has loaded.
+- Very large hp2wsfix `[MEMORY]` values leave too little memory for the mod; `memRender=512`, `memCars=128` (instead of 768 and 512) were reported to work. With `Log=1` the log shows how much address space is left after each race has loaded.
 - DXVK package: in windowed mode Alt-Tab once paused the game for about 2 s. With an ASI loader installed as `dinput.dll` (for example for HD Reflections) the game closes ("Failed to get D3D9 Bridge"): use the ASI package and put DXVK's `d3d8.dll` and `d3d9.dll` in the game folder instead.
 - Kintoun mod: use the Standard package and one mod at a time (with both on, the cars stay cars).
 - hp2wsfix itself is untested by me (the ASI loader and its d3d8to9 are tested).
 - Not tested online — do not use it in multiplayer races.
 
 ### Bug reports
-Open an [Issue](https://github.com/m002017jp/NFSHP2-Weather-Mod/issues): say which package, which weather and which track, attach `Mod\NFSHP2-mods.log` (ASI: `scripts\NFSHP2-mods.log`; if the game folder is not writable, `%TEMP%\NFSHP2-mods.log`), and a screenshot if it is a visual problem.
+Open an [Issue](https://github.com/m002017jp/NFSHP2-Weather-Mod/issues): say which package, which weather and which track, with a screenshot if it is a visual problem.
+Nothing is written to your disk while you play. If the game **crashed with an error window**, the log has been saved: attach `Mod\NFSHP2-mods.log` (ASI: `scripts\NFSHP2-mods.log`; if the game folder is not writable, `%TEMP%\NFSHP2-mods.log`). For **anything else**, set `Log=1` in `Mod\NFSHP2-host.ini`, start the game, make it happen again and attach the log; set it back to 0 afterwards.
 
 ---
 
 ## 日本語
 
-*Need for Speed: Hot Pursuit 2*（PC 版）に **夜・雷雨・吹雪・砂嵐・霧** を加える MOD です。クイックレースのたびに天気を選べます。**早期アクセス版です。** 感想・不具合報告を歓迎します。
+*Need for Speed: Hot Pursuit 2*（PC 版）に **夜・雷雨・吹雪・砂嵐・霧**、そして**夜の雷雨・吹雪・霧・砂嵐**を加える MOD です。クイックレースのたびに天気を選べます。**早期アクセス版です。** 感想・不具合報告を歓迎します。
 
-- **Quick Race → Challenge Setup** に「Weather」の行が増え、Default / Night / Thunderstorm / Blizzard / Sandstorm / Fog から選べます。
+- **Quick Race → Track Select**（Laps の下）に「Weather」の行が増え、Default / Night / Thunderstorm / Blizzard / Sandstorm / Fog / Night Thunderstorm / Night Blizzard / Night Fog / Night Sandstorm から選べます。Tournament ではレースごとに選べます。
 - Night：ヘッドライト・テールライト・警光灯が路面や景色を本当に照らし（ヘッドライトは遠距離ライトと短く幅の広い近距離ライトの 2 灯式）、車は他の車のヘッドライトで影を落とします。
+- 夜は**車線の道路鋲（反射式）と道路標識**がヘッドライトを反射します。道路鋲は自分では光らず、ライトが当たって光が返ってくるときだけ光ります。変換コースの多くでも使えます（標識は元のゲームのコースのみ）。
+- 雨と雪の天候では画面に水滴や雪片が付きます（`LensDrops = 0`、`LensSnow = 0` でオフ）。
 - Thunderstorm・Blizzard では全車（AI も）のグリップが下がります。屋根の下（トンネル・橋）では雨・雪・砂は降りません。
 - ゲームのファイルは何も変更しません。
 
 **必要なもの：** `nfshp2.exe` **v2.42 No-CD fixed のみ**（LAA パッチ不要）、Windows 10 / 11。
 
-**パッケージ：** 標準版（Windows の Direct3D 8）、DXVK 版（DXVK 3.1.1 同梱、Vulkan 1.3 が必要）、ASI 版（Ultimate ASI Loader 用。hp2wsfix・HD Reflections・d3d8to9 対応）。**1 つだけ**選び、混ぜないでください。Car Slots MOD 0.9.9.9 を使っている場合は同じ名前のパッケージを（MOD ホストが同一なので併用できます）。
+**パッケージ：** 標準版（Windows の Direct3D 8）、DXVK 版（DXVK 3.1.1 同梱、Vulkan 1.3 が必要）、ASI 版（Ultimate ASI Loader 用。hp2wsfix・HD Reflections・d3d8to9 対応）。**1 つだけ**選び、混ぜないでください。Car Slots MOD を使っている場合は同じ名前のパッケージを選べば併用できます（1.0.0.0 は MOD ホストが同一。0.9.9.9 の場合は Weather を後にコピーしてください）。
 
-**インストール：** ゲームを閉じ、標準版・DXVK 版は `d3d8.dll` と `Mod`、ASI 版は `scripts` と `Mod` を `nfshp2.exe` のフォルダーにコピー。0.9.2.0 からの更新は `Mod\weather\weather.dll` を、0.9.1.0 からは MOD ホストも一緒に置き換えるだけです。詳細は zip 内の `readme.txt` に。
+**インストール：** ゲームを閉じ、標準版・DXVK 版は `d3d8.dll` と `Mod`、ASI 版は `scripts` と `Mod` を `nfshp2.exe` のフォルダーにコピー。以前のバージョンからの更新は、すべてのファイルを置き換えてください（`NFSHP2-weather.ini` は今のものをそのまま使えます）。Track Select に Weather の行があれば動いています。詳細は zip 内の `readme.txt` に。
 
 **設定：** `Mod\weather\NFSHP2-weather.ini`（英・日・中の説明付き、ゲーム中に編集すると約 2 秒で反映）。
 
-**既知の問題：** 一部の物体の照明のずれ・ちらつき／Weather はクイックレースのみ／雷雨と吹雪は重い（ini の `RainDrops` / `SnowGrains` / `SandGrains` を下げる）／hp2wsfix の `[MEMORY]` が大きすぎると動かない（`memRender=512`、`memCars=128` で動いたとの報告）／Kintoun MOD とは同時に使えません／オンライン未対応。
+**既知の問題：** 一部の物体の照明のずれ・ちらつき／Weather はクイックレースのみ／車線のない道と一部の変換コースでは道路鋲が出ない／雷雨と吹雪は重い（ini の `RainDrops` / `SnowGrains` / `SandGrains` を下げる）／hp2wsfix の `[MEMORY]` が大きすぎると動かない（`memRender=512`、`memCars=128` で動いたとの報告）／Kintoun MOD とは同時に使えません／オンライン未対応。
 
-**不具合の報告：** [Issue](https://github.com/m002017jp/NFSHP2-Weather-Mod/issues) を開き、パッケージ・天気・コースと、`Mod\NFSHP2-mods.log`（ASI 版は `scripts\NFSHP2-mods.log`）を添えてください。
+**不具合の報告：** [Issue](https://github.com/m002017jp/NFSHP2-Weather-Mod/issues) を開き、パッケージ・天気・コースを書いてください。プレイ中はディスクに書き込みません。エラーのウィンドウが出て落ちた場合はログが保存されているので、`Mod\NFSHP2-mods.log`（ASI 版は `scripts\NFSHP2-mods.log`）を添えてください。それ以外は `Mod\NFSHP2-host.ini` で `Log=1` にして再現してから添えてください。
 
 ---
 
 ## 繁體中文
 
-替 *Need for Speed: Hot Pursuit 2*（PC 版）加上 **夜晚、雷雨、暴風雪、沙塵暴與濃霧**，每場快速比賽前都可以選天氣。**搶先體驗版**，歡迎回饋與回報問題。
+替 *Need for Speed: Hot Pursuit 2*（PC 版）加上 **夜晚、雷雨、暴風雪、沙塵暴與濃霧**，以及**夜間的雷雨、暴風雪、濃霧與沙塵暴**，每場快速比賽前都可以選天氣。**搶先體驗版**，歡迎回饋與回報問題。
 
-- **Quick Race → Challenge Setup** 多一列「Weather」，可選 Default / Night / Thunderstorm / Blizzard / Sandstorm / Fog。
+- **Quick Race → Track Select**（Laps 下方）多一列「Weather」，可選 Default / Night / Thunderstorm / Blizzard / Sandstorm / Fog / Night Thunderstorm / Night Blizzard / Night Fog / Night Sandstorm。Tournament 的每一場都可以選不同天氣。
 - Night：頭燈、尾燈與警燈真的會照亮路面與景物（頭燈分成遠光與短而寬的近光兩盞），車在別台車的頭燈下會投出影子。
+- 夜裡，**車道線上的反光標記（貓眼）與路牌**會反射你的頭燈。反光標記自己不發光，只有被頭燈照到、光線反射回你這邊時才亮；多數轉換賽道也有（路牌只限原版遊戲的賽道）。
+- 雨天與雪天時，畫面上會有雨珠與雪片（`LensDrops = 0`、`LensSnow = 0` 可關閉）。
 - 雷雨與暴風雪時，所有車輛（包含 AI）抓地力變差；頂蓋下（隧道、橋下）不會下雨、下雪或飄沙。
 - 不修改任何遊戲檔案。
 
 **需求：** 只支援 `nfshp2.exe` **v2.42 No-CD fixed**（不需要 LAA patch）、Windows 10 / 11。
 
-**套件：** 標準版（Windows 內建 Direct3D 8）、DXVK 版（附 DXVK 3.1.1，需要 Vulkan 1.3）、ASI 版（給 Ultimate ASI Loader，支援 hp2wsfix、HD Reflections 與 d3d8to9）。**只選一種**，不要混用。已經在用 Car Slots mod 0.9.9.9 的話請選同名套件（mod host 相同，可以一起用）。
+**套件：** 標準版（Windows 內建 Direct3D 8）、DXVK 版（附 DXVK 3.1.1，需要 Vulkan 1.3）、ASI 版（給 Ultimate ASI Loader，支援 hp2wsfix、HD Reflections 與 d3d8to9）。**只選一種**，不要混用。已經在用 Car Slots mod 的話請選同名套件，可以一起用（1.0.0.0 的 mod host 完全相同；0.9.9.9 請最後才複製 Weather 套件）。
 
-**安裝：** 關閉遊戲，標準版／DXVK 版把 `d3d8.dll` 與 `Mod`、ASI 版把 `scripts` 與 `Mod` 複製到 `nfshp2.exe` 所在的資料夾。從 0.9.2.0 更新只要換掉 `Mod\weather\weather.dll`，從 0.9.1.0 更新要連 mod host 一起換。詳細說明見 zip 內的 `readme.txt`。
+**安裝：** 關閉遊戲，標準版／DXVK 版把 `d3d8.dll` 與 `Mod`、ASI 版把 `scripts` 與 `Mod` 複製到 `nfshp2.exe` 所在的資料夾。從舊版更新請取代全部檔案（`NFSHP2-weather.ini` 可以沿用自己的）。Track Select 裡有 Weather 列就代表已載入。詳細說明見 zip 內的 `readme.txt`。
 
 **設定：** `Mod\weather\NFSHP2-weather.ini`（附英／日／中說明，遊戲執行中修改約 2 秒後生效）。
 
-**已知問題：** 部分物體的打光不對或閃爍／Weather 只在快速比賽／雷雨與暴風雪最吃效能（調低 ini 的 `RainDrops` / `SnowGrains` / `SandGrains`）／hp2wsfix 的 `[MEMORY]` 設太大會讓 MOD 失效（回報 `memRender=512`、`memCars=128` 可用）／不能和筋斗雲（Kintoun）MOD 同時使用／未支援連線對戰。
+**已知問題：** 部分物體的打光不對或閃爍／Weather 只在快速比賽／沒有畫線的路與少數轉換賽道沒有反光標記／雷雨與暴風雪最吃效能（調低 ini 的 `RainDrops` / `SnowGrains` / `SandGrains`）／hp2wsfix 的 `[MEMORY]` 設太大會讓 MOD 失效（回報 `memRender=512`、`memCars=128` 可用）／不能和筋斗雲（Kintoun）MOD 同時使用／未支援連線對戰。
 
-**回報問題：** 開一個 [Issue](https://github.com/m002017jp/NFSHP2-Weather-Mod/issues)，寫明套件、天氣與賽道，附上 `Mod\NFSHP2-mods.log`（ASI 版是 `scripts\NFSHP2-mods.log`）。
+**回報問題：** 開一個 [Issue](https://github.com/m002017jp/NFSHP2-Weather-Mod/issues)，寫明套件、天氣與賽道。遊玩時不寫入硬碟；如果遊戲跳出錯誤視窗當掉，紀錄已經存下，請附上 `Mod\NFSHP2-mods.log`（ASI 版是 `scripts\NFSHP2-mods.log`）。其他問題請把 `Mod\NFSHP2-host.ini` 的 `Log` 改成 1，重現一次再附上。
 
 ---
 
