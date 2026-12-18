@@ -57,6 +57,7 @@ Adds a **Weather** row to **Quick Race → Track Select**, below Laps (Single Ra
 
 ### Requirements
 - *Need for Speed: Hot Pursuit 2*, PC, **`nfshp2.exe` v2.42 No-CD fixed ONLY** (the regular exe, no LAA patch needed). On any other version the mod stays off.
+- Running many or large mods together? [NFSHP2 LAA Patcher](https://github.com/m002017jp/NFSHP2-LAA-Patcher) gives the game 4 GB instead of 2 GB; this mod also runs on the patched exe.
 - Windows 10 / 11.
 - The weathers draw a lot more than the original game, so the frame rate is lower.
 - Some AMD Radeon drivers have trouble with DirectX 8 games; the mod cannot fix that.
@@ -120,6 +121,8 @@ Nothing is written to your disk while you play. If the game **crashed with an er
 
 **必要なもの：** `nfshp2.exe` **v2.42 No-CD fixed のみ**（LAA パッチ不要）、Windows 10 / 11。
 
+MOD を多数・大きいものと併用する場合は、[NFSHP2 LAA Patcher](https://github.com/m002017jp/NFSHP2-LAA-Patcher) でゲームが 2 GB ではなく 4 GB 使えるようになります（この MOD はパッチ済みの exe でも動作します）。
+
 **パッケージ：** 標準版（Windows の Direct3D 8）、DXVK 版（DXVK 3.1.1 同梱、Vulkan 1.3 が必要）、ASI 版（Ultimate ASI Loader 用。hp2wsfix・HD Reflections・d3d8to9 対応）。**1 つだけ**選び、混ぜないでください。Car Slots MOD を使っている場合は同じ名前のパッケージを選べば併用できます（1.0.0.0 は MOD ホストが同一。0.9.9.9 の場合は Weather を後にコピーしてください）。
 
 **インストール：** ゲームを閉じ、標準版・DXVK 版は `d3d8.dll` と `Mod`、ASI 版は `scripts` と `Mod` を `nfshp2.exe` のフォルダーにコピー。以前のバージョンからの更新は、すべてのファイルを置き換えてください（`NFSHP2-weather.ini` は今のものをそのまま使えます）。Track Select に Weather の行があれば動いています。詳細は zip 内の `readme.txt` に。
@@ -144,6 +147,8 @@ Nothing is written to your disk while you play. If the game **crashed with an er
 - 不修改任何遊戲檔案。
 
 **需求：** 只支援 `nfshp2.exe` **v2.42 No-CD fixed**（不需要 LAA patch）、Windows 10 / 11。
+
+同時使用很多或很大的 mod 時，可以用 [NFSHP2 LAA Patcher](https://github.com/m002017jp/NFSHP2-LAA-Patcher) 讓遊戲使用 4 GB，而不是 2 GB（本 mod 在修改後的 exe 上也能執行）。
 
 **套件：** 標準版（Windows 內建 Direct3D 8）、DXVK 版（附 DXVK 3.1.1，需要 Vulkan 1.3）、ASI 版（給 Ultimate ASI Loader，支援 hp2wsfix、HD Reflections 與 d3d8to9）。**只選一種**，不要混用。已經在用 Car Slots mod 的話請選同名套件，可以一起用（1.0.0.0 的 mod host 完全相同；0.9.9.9 請最後才複製 Weather 套件）。
 
