@@ -1,8 +1,8 @@
 # NFSHP2 Weather Mod
 
-**Night, thunderstorms, blizzards, sandstorms and fog — by day or in the dark** in *Need for Speed: Hot Pursuit 2* (PC). Pick the weather before every Quick Race.
+**Night, thunderstorms, blizzards, sandstorms and fog — by day or in the dark** in *Need for Speed: Hot Pursuit 2* (PC). Pick the weather before every Quick Race, or as the host of a multiplayer race.
 
-> **Early access (v0.9.3.0):** not bug free — feedback and bug reports are welcome.
+> **Early access (v0.9.4.0):** not bug free — feedback and bug reports are welcome.
 
 [English](#english) ・ [日本語](#日本語) ・ [繁體中文](#繁體中文)
 
@@ -44,7 +44,7 @@ Adds a **Weather** row to **Quick Race → Track Select**, below Laps (Single Ra
 | Night | a dark night: headlights, tail lights and police lights really light up the road and the scenery; two-lamp headlights (a long beam and a short, wide near beam); cars cast shadows in each other's headlights; glowing lamps, a dark cold sky, a glowing HUD |
 | Thunderstorm | a dim, foggy day with rain, lightning and thunder, rain sheets blowing past, splashes, spray from the wheels, wet roads with reflections, and less grip |
 | Blizzard | a whiteout: snow-covered track, falling snow and squalls, white fog, howling wind, snow spray, slippery roads |
-| Sandstorm | a dim tan day, gusting sand and dust clouds, sand blowing across the road, wind sound |
+| Sandstorm | a dim tan day, gusting sand and dust clouds, sand blowing across the road, wind sound, sand-covered paved roads with less grip |
 | Fog | a still gray day with thick fog, drifting fog banks and light beams from every headlight, tail light and police light |
 | **Night Thunderstorm, Night Blizzard, Night Fog, Night Sandstorm** | the same weathers in the dark: the lamps of the cars light the rain, the snow, the fog and the sand |
 
@@ -52,7 +52,8 @@ Adds a **Weather** row to **Quick Race → Track Select**, below Laps (Single Ra
 - **Road signs** reflect your headlights at night (on the original game's tracks).
 - Rain drops and snow flakes land on the screen; both can be switched off.
 - Under a roof (tunnels, bridges) no rain, snow or sand falls.
-- In the wet and snowy weathers every car, AI included, has less grip.
+- In a thunderstorm, blizzard or sandstorm every car, AI included, has less grip; how much less depends on the surface (paved road, cobbles and metal, gravel, dirt, grass…).
+- **Multiplayer:** the host picks the weather in Configure Server (Weather row), and every player races in it with the host's road grip settings. Every player needs this mod, the same version. Your own ini is not changed: your settings come back when you leave.
 - No game file is changed: everything happens in memory, at the Direct3D 8 layer, while the game runs.
 
 ### Requirements
@@ -80,18 +81,19 @@ Every setting is explained in English, Japanese and Chinese. You can edit the fi
 | `Weather` | auto | auto = follow the menu; `night`, `storm`, `snow`, `sand`, `fog`, `nightstorm`, `nightsnow`, `nightfog` or `nightsand` forces that weather everywhere |
 | `LensDrops` / `LensSnow` | 1 / 1 | 0 = no rain drops / no snow flakes on the screen |
 | `RoadStuds` | 1.0 | brightness of the reflective road studs, 0 = none |
-| `RoadStudAngle` / `RoadStudSpacing` | 2.0 / 24 | a larger angle makes the studs easier to see; metres between two studs (from the next race) |
+| `RoadStudAngle` / `RoadStudSpacing` | 2.0 / 24 | a larger angle makes the studs easier to see; meters between two studs (from the next race) |
 | `SignReflect` | 1.5 | how strongly road signs shine at night, 0 = off |
 | `MaxCars` / `MaxLights` | 16 / 48 | how many cars near you light up the road; 24 / 64 suits the Car Slots mod and costs frame rate |
 | `HeadlightNear` | 1 | 0 = no near beam (long beam only) |
 | `ShadowDarkness` | 0.4 | how dark the shadows of the long beam and the other lights are |
 | `HeadlightNearShadowDarkness` | 0.4 | how dark the near beam's shadows are |
 | `RainDrops` / `SnowGrains` / `SandGrains` | 2400 / 2500 / 3600 | lower them if Thunderstorm, Blizzard or Sandstorm gets slow |
+| `WetGrip*` / `SnowGrip*` / `SandGrip*` | see the ini | road grip in Thunderstorm / Blizzard / Sandstorm, one "static, sliding" pair per surface group (`Paved`, `Hard`, `Gravel`, `Dirt`, `Grass`, `Wet`, `Ice`); 1.00 = the original grip. In multiplayer the host's values are used |
 | `Enabled` | 1 | 0 = the mod off |
 
 ### Known issues
 - Early access: some objects may be lit or unlit when they should not be, some may flicker, and some effects may look odd on some tracks.
-- The Weather row is in Quick Race only. Championship and Hot Pursuit events keep the original weather. Outside Tournament it is one setting for all kinds of Quick Race.
+- The Weather row is in Quick Race and in the multiplayer Configure Server only. Championship and Hot Pursuit events keep the original weather. Outside Tournament it is one setting for all kinds of Quick Race.
 - Road studs need painted lane lines: a road without them has none, and on a few converted tracks the mod does not find the lines. Now and then a kerb or a guard rail is taken for a line. Road signs shine only on the original game's tracks with the original textures.
 - With the game's anti-aliasing on, the rain drops on the screen are off.
 - Thunderstorm and Blizzard cost the most frame rate: lower `RainDrops` / `SnowGrains` / `SandGrains`.
@@ -100,7 +102,7 @@ Every setting is explained in English, Japanese and Chinese. You can edit the fi
 - DXVK package: in windowed mode Alt-Tab once paused the game for about 2 s. With an ASI loader installed as `dinput.dll` (for example for HD Reflections) the game closes ("Failed to get D3D9 Bridge"): use the ASI package and put DXVK's `d3d8.dll` and `d3d9.dll` in the game folder instead.
 - Kintoun mod: use the Standard package and one mod at a time (with both on, the cars stay cars).
 - hp2wsfix itself is untested by me (the ASI loader and its d3d8to9 are tested).
-- Not tested online — do not use it in multiplayer races.
+- Multiplayer: lightning and gusts are not shared, each PC has its own. A player without this mod, or with another version, may not get the same weather or grip as the others.
 
 ### Bug reports
 Open an [Issue](https://github.com/m002017jp/NFSHP2-Weather-Mod/issues): say which package, which weather and which track, with a screenshot if it is a visual problem.
@@ -110,13 +112,14 @@ Nothing is written to your disk while you play. If the game **crashed with an er
 
 ## 日本語
 
-*Need for Speed: Hot Pursuit 2*（PC 版）に **夜・雷雨・吹雪・砂嵐・霧**、そして**夜の雷雨・吹雪・霧・砂嵐**を加える MOD です。クイックレースのたびに天気を選べます。**早期アクセス版です。** 感想・不具合報告を歓迎します。
+*Need for Speed: Hot Pursuit 2*（PC 版）に **夜・雷雨・吹雪・砂嵐・霧**、そして**夜の雷雨・吹雪・霧・砂嵐**を加える MOD です。クイックレースのたびに、またはマルチプレイのホストとして天気を選べます。**早期アクセス版です。** 感想・不具合報告を歓迎します。
 
 - **Quick Race → Track Select**（Laps の下）に「Weather」の行が増え、Default / Night / Thunderstorm / Blizzard / Sandstorm / Fog / Night Thunderstorm / Night Blizzard / Night Fog / Night Sandstorm から選べます。Tournament ではレースごとに選べます。
 - Night：ヘッドライト・テールライト・警光灯が路面や景色を本当に照らし（ヘッドライトは遠距離ライトと短く幅の広い近距離ライトの 2 灯式）、車は他の車のヘッドライトで影を落とします。
 - 夜は**車線の道路鋲（反射式）と道路標識**がヘッドライトを反射します。道路鋲は自分では光らず、ライトが当たって光が返ってくるときだけ光ります。変換コースの多くでも使えます（標識は元のゲームのコースのみ）。
 - 雨と雪の天候では画面に水滴や雪片が付きます（`LensDrops = 0`、`LensSnow = 0` でオフ）。
-- Thunderstorm・Blizzard では全車（AI も）のグリップが下がります。屋根の下（トンネル・橋）では雨・雪・砂は降りません。
+- Thunderstorm・Blizzard・Sandstorm では全車（AI も）のグリップが下がります。下がり方は路面（舗装路、石畳・金属、砂利、土、草…）で変わります。屋根の下（トンネル・橋）では雨・雪・砂は降りません。
+- **マルチプレイ：** ホストが Configure Server（Weather の行）で天候を選び、全員がその天候とホストの路面のグリップの設定で走ります。全員に同じバージョンのこの MOD が必要です。自分の ini は変更されず、セッションを抜けると自分の設定に戻ります。
 - ゲームのファイルは何も変更しません。
 
 **必要なもの：** `nfshp2.exe` **v2.42 No-CD fixed のみ**（LAA パッチ不要）、Windows 10 / 11。
@@ -129,7 +132,7 @@ MOD を多数・大きいものと併用する場合は、[NFSHP2 LAA Patcher](h
 
 **設定：** `Mod\weather\NFSHP2-weather.ini`（英・日・中の説明付き、ゲーム中に編集すると約 2 秒で反映）。
 
-**既知の問題：** 一部の物体の照明のずれ・ちらつき／Weather はクイックレースのみ／車線のない道と一部の変換コースでは道路鋲が出ない／雷雨と吹雪は重い（ini の `RainDrops` / `SnowGrains` / `SandGrains` を下げる）／hp2wsfix の `[MEMORY]` が大きすぎると動かない（`memRender=512`、`memCars=128` で動いたとの報告）／Kintoun MOD とは同時に使えません／オンライン未対応。
+**既知の問題：** 一部の物体の照明のずれ・ちらつき／Weather はクイックレースとマルチプレイのみ／車線のない道と一部の変換コースでは道路鋲が出ない／雷雨と吹雪は重い（ini の `RainDrops` / `SnowGrains` / `SandGrains` を下げる）／hp2wsfix の `[MEMORY]` が大きすぎると動かない（`memRender=512`、`memCars=128` で動いたとの報告）／Kintoun MOD とは同時に使えません／マルチプレイでは雷と突風は PC ごとに別々。
 
 **不具合の報告：** [Issue](https://github.com/m002017jp/NFSHP2-Weather-Mod/issues) を開き、パッケージ・天気・コースを書いてください。プレイ中はディスクに書き込みません。エラーのウィンドウが出て落ちた場合はログが保存されているので、`Mod\NFSHP2-mods.log`（ASI 版は `scripts\NFSHP2-mods.log`）を添えてください。それ以外は `Mod\NFSHP2-host.ini` で `Log=1` にして再現してから添えてください。
 
@@ -137,13 +140,14 @@ MOD を多数・大きいものと併用する場合は、[NFSHP2 LAA Patcher](h
 
 ## 繁體中文
 
-替 *Need for Speed: Hot Pursuit 2*（PC 版）加上 **夜晚、雷雨、暴風雪、沙塵暴與濃霧**，以及**夜間的雷雨、暴風雪、濃霧與沙塵暴**，每場快速比賽前都可以選天氣。**搶先體驗版**，歡迎回饋與回報問題。
+替 *Need for Speed: Hot Pursuit 2*（PC 版）加上 **夜晚、雷雨、暴風雪、沙塵暴與濃霧**，以及**夜間的雷雨、暴風雪、濃霧與沙塵暴**，每場快速比賽前，或以多人連線 host 的身分，都可以選天氣。**搶先體驗版**，歡迎回饋與回報問題。
 
 - **Quick Race → Track Select**（Laps 下方）多一列「Weather」，可選 Default / Night / Thunderstorm / Blizzard / Sandstorm / Fog / Night Thunderstorm / Night Blizzard / Night Fog / Night Sandstorm。Tournament 的每一場都可以選不同天氣。
 - Night：頭燈、尾燈與警燈真的會照亮路面與景物（頭燈分成遠光與短而寬的近光兩盞），車在別台車的頭燈下會投出影子。
 - 夜裡，**車道線上的反光標記（貓眼）與路牌**會反射你的頭燈。反光標記自己不發光，只有被頭燈照到、光線反射回你這邊時才亮；多數轉換賽道也有（路牌只限原版遊戲的賽道）。
 - 雨天與雪天時，畫面上會有雨珠與雪片（`LensDrops = 0`、`LensSnow = 0` 可關閉）。
-- 雷雨與暴風雪時，所有車輛（包含 AI）抓地力變差；頂蓋下（隧道、橋下）不會下雨、下雪或飄沙。
+- 雷雨、暴風雪與沙塵暴時，所有車輛（包含 AI）抓地力變差，差多少看路面（鋪裝路面、鵝卵石與金屬、碎石、泥土、草地…）；頂蓋下（隧道、橋下）不會下雨、下雪或飄沙。
+- **多人連線：** host 在 Configure Server（Weather 列）選天氣，所有玩家都用這個天氣，以及 host 的路面抓地力設定。每位玩家都要裝同一版本的這個 MOD。你自己的 ini 不會被改，離開連線後恢復你的設定。
 - 不修改任何遊戲檔案。
 
 **需求：** 只支援 `nfshp2.exe` **v2.42 No-CD fixed**（不需要 LAA patch）、Windows 10 / 11。
@@ -156,7 +160,7 @@ MOD を多数・大きいものと併用する場合は、[NFSHP2 LAA Patcher](h
 
 **設定：** `Mod\weather\NFSHP2-weather.ini`（附英／日／中說明，遊戲執行中修改約 2 秒後生效）。
 
-**已知問題：** 部分物體的打光不對或閃爍／Weather 只在快速比賽／沒有畫線的路與少數轉換賽道沒有反光標記／雷雨與暴風雪最吃效能（調低 ini 的 `RainDrops` / `SnowGrains` / `SandGrains`）／hp2wsfix 的 `[MEMORY]` 設太大會讓 MOD 失效（回報 `memRender=512`、`memCars=128` 可用）／不能和筋斗雲（Kintoun）MOD 同時使用／未支援連線對戰。
+**已知問題：** 部分物體的打光不對或閃爍／Weather 只在快速比賽與多人連線／沒有畫線的路與少數轉換賽道沒有反光標記／雷雨與暴風雪最吃效能（調低 ini 的 `RainDrops` / `SnowGrains` / `SandGrains`）／hp2wsfix 的 `[MEMORY]` 設太大會讓 MOD 失效（回報 `memRender=512`、`memCars=128` 可用）／不能和筋斗雲（Kintoun）MOD 同時使用／多人連線時閃電與陣風不同步，每台電腦各自發生。
 
 **回報問題：** 開一個 [Issue](https://github.com/m002017jp/NFSHP2-Weather-Mod/issues)，寫明套件、天氣與賽道。遊玩時不寫入硬碟；如果遊戲跳出錯誤視窗當掉，紀錄已經存下，請附上 `Mod\NFSHP2-mods.log`（ASI 版是 `scripts\NFSHP2-mods.log`）。其他問題請把 `Mod\NFSHP2-host.ini` 的 `Log` 改成 1，重現一次再附上。
 
