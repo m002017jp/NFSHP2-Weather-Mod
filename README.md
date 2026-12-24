@@ -2,7 +2,7 @@
 
 **Night, thunderstorms, blizzards, sandstorms and fog — by day or in the dark** in *Need for Speed: Hot Pursuit 2* (PC). Pick the weather before every Quick Race, or as the host of a multiplayer race.
 
-> **Early access (v0.9.4.0):** not bug free — feedback and bug reports are welcome.
+> **Early access (v0.9.4.1):** not bug free — feedback and bug reports are welcome.
 
 [English](#english) ・ [日本語](#日本語) ・ [繁體中文](#繁體中文)
 
@@ -28,7 +28,7 @@ Pick **ONE** of three packages. They contain the same `weather.dll`; only the mo
 | **DXVK** | `d3d8.dll` + DXVK 3.1.1 (Vulkan, included) | PCs that need DXVK to run the game. Needs Vulkan 1.3. Does not work with an ASI loader installed as `dinput.dll` |
 | **ASI** | `scripts\NFSHP2-host.asi` for the Ultimate ASI Loader | players who use ASI mods (hp2wsfix, HD Reflections) or keep DXVK / d3d8to9 in the `d3d8.dll` slot |
 
-Also using the **[Car Slots mod](https://github.com/m002017jp/NFSHP2-CarSlots-Mod)**? Take the package with the same name: either mod host runs both mods. Car Slots 1.0.0.0 has the very same mod host; with 0.9.9.9, copy the Weather package last, so that the newer one stays.
+Also using the **[Car Slots mod](https://github.com/m002017jp/NFSHP2-CarSlots-Mod)**? Take the package with the same name: either mod host runs both mods. Car Slots 1.0.0.1 and [Track Slots](https://github.com/m002017jp/NFSHP2-TrackSlots-Mod) 0.9.9.9 have the very same mod host; with an older Car Slots, copy the Weather package last, so that the newer one stays.
 Not sure which package a file is from? Right-click the mod host (`d3d8.dll` or `NFSHP2-host.asi`) → Properties → Details → Product version.
 
 ---
@@ -53,7 +53,8 @@ Adds a **Weather** row to **Quick Race → Track Select**, below Laps (Single Ra
 - Rain drops and snow flakes land on the screen; both can be switched off.
 - Under a roof (tunnels, bridges) no rain, snow or sand falls.
 - In a thunderstorm, blizzard or sandstorm every car, AI included, has less grip; how much less depends on the surface (paved road, cobbles and metal, gravel, dirt, grass…).
-- **Multiplayer:** the host picks the weather in Configure Server (Weather row), and every player races in it with the host's road grip settings. Every player needs this mod, the same version. Your own ini is not changed: your settings come back when you leave.
+- **Multiplayer:** the host picks the weather in Configure Server (Weather row), and every player races in it with the host's road grip settings. Every player needs this mod, 0.9.4.0 or 0.9.4.1. Your own ini is not changed: your settings come back when you leave.
+- **Dedicated server** (`nfshp2.exe -server`): with 0.9.4.1 installed on the server, type `/server weather snow` in its window (`/server weather` lists the names; `/reset` starts the race again with the new weather, otherwise it comes with the next race). `ServerWeather` in the ini is the weather it starts with. Tested on Windows only.
 - No game file is changed: everything happens in memory, at the Direct3D 8 layer, while the game runs.
 
 ### Requirements
@@ -79,6 +80,7 @@ Every setting is explained in English, Japanese and Chinese. You can edit the fi
 | Setting | Default | |
 |---|---|---|
 | `Weather` | auto | auto = follow the menu; `night`, `storm`, `snow`, `sand`, `fog`, `nightstorm`, `nightsnow`, `nightfog` or `nightsand` forces that weather everywhere |
+| `ServerWeather` | default | the weather a dedicated server starts with, same names as `Weather` |
 | `LensDrops` / `LensSnow` | 1 / 1 | 0 = no rain drops / no snow flakes on the screen |
 | `RoadStuds` | 1.0 | brightness of the reflective road studs, 0 = none |
 | `RoadStudAngle` / `RoadStudSpacing` | 2.0 / 24 | a larger angle makes the studs easier to see; meters between two studs (from the next race) |
@@ -102,7 +104,7 @@ Every setting is explained in English, Japanese and Chinese. You can edit the fi
 - DXVK package: in windowed mode Alt-Tab once paused the game for about 2 s. With an ASI loader installed as `dinput.dll` (for example for HD Reflections) the game closes ("Failed to get D3D9 Bridge"): use the ASI package and put DXVK's `d3d8.dll` and `d3d9.dll` in the game folder instead.
 - Kintoun mod: use the Standard package and one mod at a time (with both on, the cars stay cars).
 - hp2wsfix itself is untested by me (the ASI loader and its d3d8to9 are tested).
-- Multiplayer: lightning and gusts are not shared, each PC has its own. A player without this mod, or with another version, may not get the same weather or grip as the others.
+- Multiplayer: lightning and gusts are not shared, each PC has its own. A player without this mod, or with a version before 0.9.4.0, may not get the same weather or grip as the others.
 
 ### Bug reports
 Open an [Issue](https://github.com/m002017jp/NFSHP2-Weather-Mod/issues): say which package, which weather and which track, with a screenshot if it is a visual problem.
@@ -119,14 +121,15 @@ Nothing is written to your disk while you play. If the game **crashed with an er
 - 夜は**車線の道路鋲（反射式）と道路標識**がヘッドライトを反射します。道路鋲は自分では光らず、ライトが当たって光が返ってくるときだけ光ります。変換コースの多くでも使えます（標識は元のゲームのコースのみ）。
 - 雨と雪の天候では画面に水滴や雪片が付きます（`LensDrops = 0`、`LensSnow = 0` でオフ）。
 - Thunderstorm・Blizzard・Sandstorm では全車（AI も）のグリップが下がります。下がり方は路面（舗装路、石畳・金属、砂利、土、草…）で変わります。屋根の下（トンネル・橋）では雨・雪・砂は降りません。
-- **マルチプレイ：** ホストが Configure Server（Weather の行）で天候を選び、全員がその天候とホストの路面のグリップの設定で走ります。全員に同じバージョンのこの MOD が必要です。自分の ini は変更されず、セッションを抜けると自分の設定に戻ります。
+- **マルチプレイ：** ホストが Configure Server（Weather の行）で天候を選び、全員がその天候とホストの路面のグリップの設定で走ります。全員にこの MOD の 0.9.4.0 または 0.9.4.1 が必要です。自分の ini は変更されず、セッションを抜けると自分の設定に戻ります。
+- **専用サーバー**（`nfshp2.exe -server`）**：** サーバーに 0.9.4.1 を入れ、サーバーのウィンドウで `/server weather snow` と入力します（`/server weather` で名前の一覧、`/reset` で新しい天候のレースをやり直し。しない場合は次のレースから）。起動時の天候は ini の `ServerWeather`。動作を確認したのは Windows だけです
 - ゲームのファイルは何も変更しません。
 
 **必要なもの：** `nfshp2.exe` **v2.42 No-CD fixed のみ**（LAA パッチ不要）、Windows 10 / 11。
 
 MOD を多数・大きいものと併用する場合は、[NFSHP2 LAA Patcher](https://github.com/m002017jp/NFSHP2-LAA-Patcher) でゲームが 2 GB ではなく 4 GB 使えるようになります（この MOD はパッチ済みの exe でも動作します）。
 
-**パッケージ：** 標準版（Windows の Direct3D 8）、DXVK 版（DXVK 3.1.1 同梱、Vulkan 1.3 が必要）、ASI 版（Ultimate ASI Loader 用。hp2wsfix・HD Reflections・d3d8to9 対応）。**1 つだけ**選び、混ぜないでください。Car Slots MOD を使っている場合は同じ名前のパッケージを選べば併用できます（1.0.0.0 は MOD ホストが同一。0.9.9.9 の場合は Weather を後にコピーしてください）。
+**パッケージ：** 標準版（Windows の Direct3D 8）、DXVK 版（DXVK 3.1.1 同梱、Vulkan 1.3 が必要）、ASI 版（Ultimate ASI Loader 用。hp2wsfix・HD Reflections・d3d8to9 対応）。**1 つだけ**選び、混ぜないでください。Car Slots MOD を使っている場合は同じ名前のパッケージを選べば併用できます（Car Slots 1.0.0.1 と Track Slots 0.9.9.9 は MOD ホストが同一。それより古い Car Slots の場合は Weather を後にコピーしてください）。
 
 **インストール：** ゲームを閉じ、標準版・DXVK 版は `d3d8.dll` と `Mod`、ASI 版は `scripts` と `Mod` を `nfshp2.exe` のフォルダーにコピー。以前のバージョンからの更新は、すべてのファイルを置き換えてください（`NFSHP2-weather.ini` は今のものをそのまま使えます）。Track Select に Weather の行があれば動いています。詳細は zip 内の `readme.txt` に。
 
@@ -147,14 +150,15 @@ MOD を多数・大きいものと併用する場合は、[NFSHP2 LAA Patcher](h
 - 夜裡，**車道線上的反光標記（貓眼）與路牌**會反射你的頭燈。反光標記自己不發光，只有被頭燈照到、光線反射回你這邊時才亮；多數轉換賽道也有（路牌只限原版遊戲的賽道）。
 - 雨天與雪天時，畫面上會有雨珠與雪片（`LensDrops = 0`、`LensSnow = 0` 可關閉）。
 - 雷雨、暴風雪與沙塵暴時，所有車輛（包含 AI）抓地力變差，差多少看路面（鋪裝路面、鵝卵石與金屬、碎石、泥土、草地…）；頂蓋下（隧道、橋下）不會下雨、下雪或飄沙。
-- **多人連線：** host 在 Configure Server（Weather 列）選天氣，所有玩家都用這個天氣，以及 host 的路面抓地力設定。每位玩家都要裝同一版本的這個 MOD。你自己的 ini 不會被改，離開連線後恢復你的設定。
+- **多人連線：** host 在 Configure Server（Weather 列）選天氣，所有玩家都用這個天氣，以及 host 的路面抓地力設定。每位玩家都要裝這個 MOD 的 0.9.4.0 或 0.9.4.1。你自己的 ini 不會被改，離開連線後恢復你的設定。
+- **Dedicated server**（`nfshp2.exe -server`）**：** server 裝 0.9.4.1，在 server 視窗輸入 `/server weather snow`（`/server weather` 列出名稱；`/reset` 用新的天氣重新開始比賽，否則下一場才換）。啟動時的天氣是 ini 的 `ServerWeather`。只在 Windows 上測試過。
 - 不修改任何遊戲檔案。
 
 **需求：** 只支援 `nfshp2.exe` **v2.42 No-CD fixed**（不需要 LAA patch）、Windows 10 / 11。
 
 同時使用很多或很大的 mod 時，可以用 [NFSHP2 LAA Patcher](https://github.com/m002017jp/NFSHP2-LAA-Patcher) 讓遊戲使用 4 GB，而不是 2 GB（本 mod 在修改後的 exe 上也能執行）。
 
-**套件：** 標準版（Windows 內建 Direct3D 8）、DXVK 版（附 DXVK 3.1.1，需要 Vulkan 1.3）、ASI 版（給 Ultimate ASI Loader，支援 hp2wsfix、HD Reflections 與 d3d8to9）。**只選一種**，不要混用。已經在用 Car Slots mod 的話請選同名套件，可以一起用（1.0.0.0 的 mod host 完全相同；0.9.9.9 請最後才複製 Weather 套件）。
+**套件：** 標準版（Windows 內建 Direct3D 8）、DXVK 版（附 DXVK 3.1.1，需要 Vulkan 1.3）、ASI 版（給 Ultimate ASI Loader，支援 hp2wsfix、HD Reflections 與 d3d8to9）。**只選一種**，不要混用。已經在用 Car Slots mod 的話請選同名套件，可以一起用（Car Slots 1.0.0.1 與 Track Slots 0.9.9.9 的 mod host 完全相同；更舊的 Car Slots 請最後才複製 Weather 套件）。
 
 **安裝：** 關閉遊戲，標準版／DXVK 版把 `d3d8.dll` 與 `Mod`、ASI 版把 `scripts` 與 `Mod` 複製到 `nfshp2.exe` 所在的資料夾。從舊版更新請取代全部檔案（`NFSHP2-weather.ini` 可以沿用自己的）。Track Select 裡有 Weather 列就代表已載入。詳細說明見 zip 內的 `readme.txt`。
 
