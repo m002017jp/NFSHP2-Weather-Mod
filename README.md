@@ -2,7 +2,7 @@
 
 **Night, thunderstorms, blizzards, sandstorms and fog — by day or in the dark** in *Need for Speed: Hot Pursuit 2* (PC). Pick the weather before every Quick Race, or as the host of a multiplayer race.
 
-> **Early access (v0.9.5.0):** not bug free — feedback and bug reports are welcome.
+> **Early access (v0.9.6.0):** not bug free — feedback and bug reports are welcome.
 
 [English](#english) ・ [日本語](#日本語) ・ [繁體中文](#繁體中文)
 
@@ -54,7 +54,7 @@ Adds a **Weather** row to **Quick Race → Track Select**, below Laps (Single Ra
 - **Road signs** reflect your headlights at night (on the original game's tracks).
 - Rain drops and snow flakes land on the screen; both can be switched off.
 - Under a roof (tunnels, bridges) no rain, snow or sand falls.
-- In a thunderstorm, blizzard or sandstorm every car, AI included, has less grip; how much less depends on the surface (paved road, cobbles and metal, gravel, dirt, grass…).
+- In a thunderstorm, blizzard or sandstorm every car, AI included, has less grip; how much less depends on the surface (paved road, cobbles and metal, gravel, dirt, grass…). Rivals and police take bends slower and brake earlier to match.
 - **Multiplayer:** the host picks the weather in Configure Server (Weather row), and every player races in it with the host's road grip settings. Every player needs this mod, 0.9.4.0 or newer. Your own ini is not changed: your settings come back when you leave.
 - **Dedicated server** (`nfshp2.exe -server`): with 0.9.4.1 or newer installed on the server, type `/server weather snow` in its window (`/server weather` lists the names; `/reset` starts the race again with the new weather, otherwise it comes with the next race). `ServerWeather` in the ini is the weather it starts with. Tested on Windows only.
 - No game file is changed: everything happens in memory, at the Direct3D 8 layer, while the game runs.
@@ -99,6 +99,7 @@ Every setting is explained in English, Japanese and Chinese. You can edit the fi
 | `HeadlightNearShadowDarkness` | 0.4 | how dark the near beam's shadows are |
 | `RainDrops` / `SnowGrains` / `SandGrains` | 2400 / 2500 / 3600 | lower them if Thunderstorm, Blizzard or Sandstorm gets slow |
 | `WetGrip*` / `SnowGrip*` / `SandGrip*` | see the ini | road grip in Thunderstorm / Blizzard / Sandstorm, one "static, sliding" pair per surface group (`Paved`, `Hard`, `Gravel`, `Dirt`, `Grass`, `Wet`, `Ice`); 1.00 = the original grip. In multiplayer the host's values are used |
+| `SlipperySlowdown` | 1.0 | how much rivals and police slow down for bends on a slippery road: 0.5 = half, 0 = they drive as on a dry road |
 | `Enabled` | 1 | 0 = the mod off |
 
 ### Known issues
@@ -130,7 +131,7 @@ Nothing is written to your disk while you play. If the game **crashed with an er
 - **夜の街の明かり**（元のゲームのコースのみ）**：** 道路脇にもともとある街路灯、門型の案内標識、トンネルの照明、建物の窓と外壁の灯り、名所・ヤシ・小屋・船のやわらかい照明。Tropics のビル 1 棟と斜張橋は色がゆっくり変わります。種類ごとにオフにできます。
 - 雷雨では空に稲妻が見え、重く響く雷鳴が鳴ります。
 - 雨と雪の天候では画面に水滴や雪片が付きます（`LensDrops = 0`、`LensSnow = 0` でオフ）。
-- Thunderstorm・Blizzard・Sandstorm では全車（AI も）のグリップが下がります。下がり方は路面（舗装路、石畳・金属、砂利、土、草…）で変わります。屋根の下（トンネル・橋）では雨・雪・砂は降りません。
+- Thunderstorm・Blizzard・Sandstorm では全車（AI も）のグリップが下がります。下がり方は路面（舗装路、石畳・金属、砂利、土、草…）で変わります。ライバルと警察はそれに合わせてカーブを遅く走り、早めにブレーキをかけます（`SlipperySlowdown`）。屋根の下（トンネル・橋）では雨・雪・砂は降りません。
 - **マルチプレイ：** ホストが Configure Server（Weather の行）で天候を選び、全員がその天候とホストの路面のグリップの設定で走ります。全員にこの MOD の 0.9.4.0 以降が必要です。自分の ini は変更されず、セッションを抜けると自分の設定に戻ります。
 - **専用サーバー**（`nfshp2.exe -server`）**：** サーバーに 0.9.4.1 以降を入れ、サーバーのウィンドウで `/server weather snow` と入力します（`/server weather` で名前の一覧、`/reset` で新しい天候のレースをやり直し。しない場合は次のレースから）。起動時の天候は ini の `ServerWeather`。動作を確認したのは Windows だけです
 - ゲームのファイルは何も変更しません。
@@ -161,7 +162,7 @@ MOD を多数・大きいものと併用する場合は、[NFSHP2 LAA Patcher](h
 - **夜間的街景燈光**（只限原版遊戲的賽道）**：** 路旁原有的路燈、門架路線看板、隧道的燈、建築的窗戶與外牆燈，以及地標、棕櫚樹、小屋、船的柔和燈光。Tropics 的一棟高樓與斜張橋會慢慢變換燈色。每一組都可以關閉。
 - 雷雨時天空看得到閃電，雷聲厚重並帶有回音。
 - 雨天與雪天時，畫面上會有雨珠與雪片（`LensDrops = 0`、`LensSnow = 0` 可關閉）。
-- 雷雨、暴風雪與沙塵暴時，所有車輛（包含 AI）抓地力變差，差多少看路面（鋪裝路面、鵝卵石與金屬、碎石、泥土、草地…）；頂蓋下（隧道、橋下）不會下雨、下雪或飄沙。
+- 雷雨、暴風雪與沙塵暴時，所有車輛（包含 AI）抓地力變差，差多少看路面（鋪裝路面、鵝卵石與金屬、碎石、泥土、草地…）；對手與警車會跟著放慢過彎、提早煞車（`SlipperySlowdown`）；頂蓋下（隧道、橋下）不會下雨、下雪或飄沙。
 - **多人連線：** host 在 Configure Server（Weather 列）選天氣，所有玩家都用這個天氣，以及 host 的路面抓地力設定。每位玩家都要裝這個 MOD 的 0.9.4.0 或更新版本。你自己的 ini 不會被改，離開連線後恢復你的設定。
 - **Dedicated server**（`nfshp2.exe -server`）**：** server 裝 0.9.4.1 或更新版本，在 server 視窗輸入 `/server weather snow`（`/server weather` 列出名稱；`/reset` 用新的天氣重新開始比賽，否則下一場才換）。啟動時的天氣是 ini 的 `ServerWeather`。只在 Windows 上測試過。
 - 不修改任何遊戲檔案。
