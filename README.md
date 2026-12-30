@@ -2,7 +2,7 @@
 
 **Night, thunderstorms, blizzards, sandstorms and fog — by day or in the dark** in *Need for Speed: Hot Pursuit 2* (PC). Pick the weather before every Quick Race, or as the host of a multiplayer race.
 
-> **Early access (v0.9.6.0):** not bug free — feedback and bug reports are welcome.
+> **Early access (v0.9.6.1):** not bug free — feedback and bug reports are welcome.
 
 [English](#english) ・ [日本語](#日本語) ・ [繁體中文](#繁體中文)
 
@@ -28,7 +28,7 @@ Pick **ONE** of three packages. They contain the same `weather.dll`; only the mo
 | **DXVK** | `d3d8.dll` + DXVK 3.1.1 (Vulkan, included) | PCs that need DXVK to run the game. Needs Vulkan 1.3. Does not work with an ASI loader installed as `dinput.dll` |
 | **ASI** | `scripts\NFSHP2-host.asi` for the Ultimate ASI Loader | players who use ASI mods (hp2wsfix, HD Reflections) or keep DXVK / d3d8to9 in the `d3d8.dll` slot |
 
-Also using the **[Car Slots mod](https://github.com/m002017jp/NFSHP2-CarSlots-Mod)**? Take the package with the same name: either mod host runs both mods. Car Slots 1.0.0.1 and [Track Slots](https://github.com/m002017jp/NFSHP2-TrackSlots-Mod) 0.9.9.9 have the very same mod host; with an older Car Slots, copy the Weather package last, so that the newer one stays.
+Also using the **[Car Slots mod](https://github.com/m002017jp/NFSHP2-CarSlots-Mod)**? Take the package with the same name: either mod host runs both mods. Copy the Weather package last: it has mod host 0.9.5.0, the current versions of Car Slots, [Track Slots](https://github.com/m002017jp/NFSHP2-TrackSlots-Mod), PS2 Physics and PS2 AI still have 0.9.4.0. If you install one of them later, copy the Weather mod host again.
 Not sure which package a file is from? Right-click the mod host (`d3d8.dll` or `NFSHP2-host.asi`) → Properties → Details → Product version.
 
 ---
@@ -140,7 +140,7 @@ Nothing is written to your disk while you play. If the game **crashed with an er
 
 MOD を多数・大きいものと併用する場合は、[NFSHP2 LAA Patcher](https://github.com/m002017jp/NFSHP2-LAA-Patcher) でゲームが 2 GB ではなく 4 GB 使えるようになります（この MOD はパッチ済みの exe でも動作します）。
 
-**パッケージ：** 標準版（Windows の Direct3D 8）、DXVK 版（DXVK 3.1.1 同梱、Vulkan 1.3 が必要）、ASI 版（Ultimate ASI Loader 用。hp2wsfix・HD Reflections・d3d8to9 対応）。**1 つだけ**選び、混ぜないでください。Car Slots MOD を使っている場合は同じ名前のパッケージを選べば併用できます（Car Slots 1.0.0.1 と Track Slots 0.9.9.9 は MOD ホストが同一。それより古い Car Slots の場合は Weather を後にコピーしてください）。
+**パッケージ：** 標準版（Windows の Direct3D 8）、DXVK 版（DXVK 3.1.1 同梱、Vulkan 1.3 が必要）、ASI 版（Ultimate ASI Loader 用。hp2wsfix・HD Reflections・d3d8to9 対応）。**1 つだけ**選び、混ぜないでください。Car Slots MOD を使っている場合は同じ名前のパッケージを選べば併用できます（Weather を最後にコピーしてください。MOD ホストは 0.9.5.0 で、Car Slots・Track Slots・PS2 Physics・PS2 AI の現在のバージョンはまだ 0.9.4.0 です。後からそれらを入れた場合は、Weather の MOD ホストをもう一度コピーしてください）。
 
 **インストール：** ゲームを閉じ、標準版・DXVK 版は `d3d8.dll` と `Mod`、ASI 版は `scripts` と `Mod` を `nfshp2.exe` のフォルダーにコピー。以前のバージョンからの更新は、すべてのファイルを置き換えてください（`NFSHP2-weather.ini` は今のものをそのまま使えます）。Track Select に Weather の行があれば動いています。詳細は zip 内の `readme.txt` に。
 
@@ -171,7 +171,7 @@ MOD を多数・大きいものと併用する場合は、[NFSHP2 LAA Patcher](h
 
 同時使用很多或很大的 mod 時，可以用 [NFSHP2 LAA Patcher](https://github.com/m002017jp/NFSHP2-LAA-Patcher) 讓遊戲使用 4 GB，而不是 2 GB（本 mod 在修改後的 exe 上也能執行）。
 
-**套件：** 標準版（Windows 內建 Direct3D 8）、DXVK 版（附 DXVK 3.1.1，需要 Vulkan 1.3）、ASI 版（給 Ultimate ASI Loader，支援 hp2wsfix、HD Reflections 與 d3d8to9）。**只選一種**，不要混用。已經在用 Car Slots mod 的話請選同名套件，可以一起用（Car Slots 1.0.0.1 與 Track Slots 0.9.9.9 的 mod host 完全相同；更舊的 Car Slots 請最後才複製 Weather 套件）。
+**套件：** 標準版（Windows 內建 Direct3D 8）、DXVK 版（附 DXVK 3.1.1，需要 Vulkan 1.3）、ASI 版（給 Ultimate ASI Loader，支援 hp2wsfix、HD Reflections 與 d3d8to9）。**只選一種**，不要混用。已經在用 Car Slots mod 的話請選同名套件，可以一起用（請最後才複製 Weather 套件：它的 mod host 是 0.9.5.0，Car Slots、Track Slots、PS2 Physics 與 PS2 AI 目前的版本還是 0.9.4.0。之後才安裝那些 mod 的話，請再複製一次 Weather 的 mod host）。
 
 **安裝：** 關閉遊戲，標準版／DXVK 版把 `d3d8.dll` 與 `Mod`、ASI 版把 `scripts` 與 `Mod` 複製到 `nfshp2.exe` 所在的資料夾。從舊版更新請取代全部檔案（`NFSHP2-weather.ini` 可以沿用自己的）。Track Select 裡有 Weather 列就代表已載入。詳細說明見 zip 內的 `readme.txt`。
 
